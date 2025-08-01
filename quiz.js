@@ -1,43 +1,28 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("registration-form");
-  const feedbackDiv = document.getElementById("form-feedback");
+// Step 1: Define the function
+function checkAnswer() {
+    // Step 2: Identify the correct answer
+    const correctAnswer = "4";
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
+    // Step 3: Retrieve the user's selected answer
+    const selectedOption = document.querySelector('input[name="quiz"]:checked');
 
-    const username = document.getElementById("username").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value.trim();
+    // Step 4: Check if an option is selected
+    if (selectedOption) {
+        const userAnswer = selectedOption.value;
 
-    let isValid = true;
-    let messages = [];
+        // Step 5: Compare the user's answer with the correct answer
+        const feedback = document.getElementById("feedback");
 
-    // Username Validation
-    if (username.length < 3) {
-      isValid = false;
-      messages.push("Username must be at least 3 characters long.");
-    }
-
-    // Email Validation
-    if (!email.includes("@") || !email.includes(".")) {
-      isValid = false;
-      messages.push("Please enter a valid email address.");
-    }
-
-    // Password Validation
-    if (password.length < 8) {
-      isValid = false;
-      messages.push("Password must be at least 8 characters long.");
-    }
-
-    feedbackDiv.style.display = "block";
-
-    if (isValid) {
-      feedbackDiv.textContent = "Registration successful!";
-      feedbackDiv.style.color = "#28a745";
+        if (userAnswer === correctAnswer) {
+            feedback.textContent = "Correct! Well done.";
+        } else {
+            feedback.textContent = "That's incorrect. Try again!";
+        }
     } else {
-      feedbackDiv.innerHTML = messages.join("<br>");
-      feedbackDiv.style.color = "#dc3545";
+        // Optional: Handle case where no option is selected
+        document.getElementById("feedback").textContent = "Please select an answer before submitting.";
     }
-  });
-});
+}
+
+// Step 6: Add an event listener to the submit button
+document.getElementById("submit-answer").addEventListener("click", checkAnswer);
